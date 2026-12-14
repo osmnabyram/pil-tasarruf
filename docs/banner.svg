@@ -29,6 +29,5 @@
     <animate attributeName="cx" values="682;682;788;788;682" keyTimes="0;0.15;0.3;0.8;0.95" dur="6s" repeatCount="indefinite"/>
     <animate attributeName="fill" values="#777777;#777777;#ffffff;#ffffff;#777777" keyTimes="0;0.15;0.3;0.8;0.95" dur="6s" repeatCount="indefinite"/>
   </circle>
-  <text x="735" y="208" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#d9a3a8">dokun</text>
   <text x="217" y="180" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#d9a3a8">Kapatınca her şey geri gelir.</text>
 </svg>
