@@ -71,6 +71,10 @@ Tasarruf açılınca Vekil adlı eşlik eden uygulama durdurulur. Kapanınca, ta
 
 ## Kurulum
 
+Hazır APK için [Releases](https://github.com/osmnabyram/pil-tasarruf/releases/latest) sayfasından PilTasarruf.apk dosyasını indir. Android 8 (API 26) ve üstündeki tüm cihazlarda kurulur, her işlemci mimarisini destekler. Kurduktan sonra aşağıdaki iki adb iznini bir kez vermek gerekir.
+
+Kaynaktan derlemek için:
+
 Gereksinimler: JDK 21, Android SDK, USB hata ayıklama açık bir telefon.
 
 ```

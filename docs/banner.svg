@@ -20,7 +20,7 @@
   </g>
   <!-- baslik -->
   <text x="215" y="118" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">Pil Tasarruf</text>
-  <text x="217" y="156" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#d9a3a8">Tek dokunuş. Her şey kısılır. Kapatınca her şey geri gelir.</text>
+  <text x="217" y="152" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#d9a3a8">Tek dokunuş, her şey kısılır.</text>
   <!-- anahtar -->
   <rect x="640" y="92" width="190" height="84" rx="42" fill="#2b2b2b">
     <animate attributeName="fill" values="#2b2b2b;#2b2b2b;#c0141f;#c0141f;#2b2b2b" keyTimes="0;0.15;0.3;0.8;0.95" dur="6s" repeatCount="indefinite"/>
@@ -30,4 +30,5 @@
     <animate attributeName="fill" values="#777777;#777777;#ffffff;#ffffff;#777777" keyTimes="0;0.15;0.3;0.8;0.95" dur="6s" repeatCount="indefinite"/>
   </circle>
   <text x="735" y="208" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#d9a3a8">dokun</text>
+  <text x="217" y="180" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#d9a3a8">Kapatınca her şey geri gelir.</text>
 </svg>
