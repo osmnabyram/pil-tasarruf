@@ -1,12 +1,49 @@
-# Pil Tasarruf
+<p align="center">
+  <img src="docs/banner.svg" alt="Pil Tasarruf" width="900">
+</p>
 
-Tek dokunuşla acil pil tasarrufu. Büyük anahtarı aç, telefon onlarca ayarı birden kısar. Kapat, her şey olduğu gibi geri gelir.
+<p align="center">
+  Tek dokunuşla acil pil tasarrufu. Büyük anahtarı aç, telefon onlarca ayarı birden kısar. Kapat, her şey olduğu gibi geri gelir.
+</p>
 
-Samsung Galaxy A35 (One UI) için yazıldı. Diğer Android 8+ cihazlarda da çalışır, ancak bazı satırlar cihaza göre etki etmeyebilir.
+<p align="center">
+  <img src="docs/ekran.png" alt="Ana ekran" width="300">
+</p>
 
-## Ne yapar
+Samsung Galaxy A35 (One UI) için yazıldı. Android 8 ve üstündeki diğer cihazlarda da çalışır, ancak bazı satırlar cihaza göre etki etmeyebilir.
 
-Anahtar açılınca şu ayarlar uygulanır:
+## Nasıl çalışır
+
+```mermaid
+flowchart LR
+    A([Anahtar]) -->|aç| B[Eski değerleri kaydet]
+    B --> C[Ayarları kıs]
+    C --> D[Vekil'i durdur]
+    D --> E[Titret]
+    E --> F((Tasarruf açık))
+    F -->|kapat| G[Kayıtlı değerleri yaz]
+    G --> H{Hepsi tuttu mu?}
+    H -->|evet| I[Vekil açıksa geri başlat]
+    H -->|hayır| J[Eksik sayısını göster, sonraki açılışta tekrar dene]
+    I --> K[Titret]
+    K --> L((Normal))
+```
+
+Pil yüzde 5'e düşünce aynı akış kendiliğinden başlar:
+
+```mermaid
+flowchart LR
+    S[Pil izleme servisi] --> Q{Yüzde 5 veya altı ve şarj yok?}
+    Q -->|evet| R{Daha önce tetiklendi mi?}
+    Q -->|hayır| S
+    R -->|hayır| T[Tasarrufu aç]
+    R -->|evet| S
+    T --> S
+```
+
+Elle kapatırsan pil yüzde 5'in üstüne çıkana kadar tekrar açılmaz.
+
+## Ne kısar
 
 | Ayar | Değer |
 | --- | --- |
@@ -24,16 +61,13 @@ Anahtar açılınca şu ayarlar uygulanır:
 
 Uçak modu, Wi-Fi, Bluetooth, 5G ve veri tasarrufu gibi uygulamanın kendi başına değiştiremediği ayarlar listede kısayol olarak durur. Satıra dokunmak ilgili ayar sayfasını açar.
 
-## Geri alma
+## Geri alma güvencesi
 
-Her ayarın eski değeri uygulamadan önce kaydedilir. Anahtar kapanınca hepsi tek tek yazılır ve yazılan değerin gerçekten tuttuğu kontrol edilir. Geri alınamayan bir şey kalırsa ekranda eksik sayısı görünür ve uygulama bir sonraki açılışta tekrar dener.
+Her ayarın eski değeri uygulamadan önce kaydedilir. Anahtar kapanınca hepsi tek tek yazılır ve yazılan değerin gerçekten tuttuğu okunarak doğrulanır. Geri alınamayan bir şey kalırsa ekranda eksik sayısı görünür ve uygulama bir sonraki açılışta tekrar dener. Ekran zaman aşımı gibi kullanıcının hiç değişmesini istemeyeceği ayarlara dokunulmaz.
 
-## Otomatik çalışma
+## Vekil entegrasyonu
 
-- Anahtar açılıp kapanırken telefon kısa titrer.
-- Pil yüzde 5'e düşünce ve şarj olmuyorsa tasarruf kendiliğinden açılır. Elle kapatırsan pil yüzde 5'in üstüne çıkana kadar tekrar açılmaz.
-- Bunun için arka planda küçük bir izleme servisi çalışır. Telefon yeniden başlayınca servis kendi kendine geri gelir.
-- Tasarruf açılınca Vekil adlı eşlik eden uygulama durdurulur, kapanınca önceden açıksa yeniden başlatılır. Vekil yüklü değilse bu adım sessizce atlanır.
+Tasarruf açılınca Vekil adlı eşlik eden uygulama durdurulur. Kapanınca, tasarruf onu kendisi durdurduysa yeniden başlatılır. Vekil yüklü değilse bu adım sessizce atlanır. İletişim imza düzeyinde bir izinle korunur, yani yalnızca aynı anahtarla imzalı uygulamalar tetikleyebilir.
 
 ## Kurulum
 
@@ -51,13 +85,15 @@ adb shell pm grant com.pilapk android.permission.WRITE_SECURE_SETTINGS
 adb shell appops set com.pilapk WRITE_SETTINGS allow
 ```
 
-Bu izinler olmadan Secure ve Global ayarları yazılamaz. Bildirim izni de verilmelidir, aksi halde izleme servisinin bildirimi görünmez.
+Bu izinler olmadan Secure ve Global ayarları yazılamaz. Bildirim izni de verilmelidir, aksi halde izleme servisinin bildirimi görünmez. Pil yüzde 5'te otomatik açılmanın çalışması için uygulamayı Samsung pil ayarlarında kısıtlanmamış yapmak gerekebilir.
 
 ## Yapı
 
-- `MainActivity`: arayüz, tamamı kodla çizilir, XML yerleşim yok.
-- `Saver`: ayarları uygulayan ve geri alan ortak mantık.
-- `PilService`: pili izleyen ön plan servisi.
-- `BootReceiver`: açılışta servisi başlatır.
+| Dosya | Görevi |
+| --- | --- |
+| `MainActivity` | Arayüz, tamamı kodla çizilir, XML yerleşim yok |
+| `Saver` | Ayarları uygulayan ve geri alan ortak mantık |
+| `PilService` | Pili izleyen ön plan servisi |
+| `BootReceiver` | Açılışta servisi başlatır |
 
 Ek kütüphane yoktur, AndroidX kullanılmaz.
