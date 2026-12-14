@@ -31,7 +31,6 @@ public class MainActivity extends Activity {
         {"Hareket yumuşaklığı: Standart (60 Hz)", "secure", "refresh_rate_mode", "0"},
         {"Karanlık mod", "secure", "ui_night_mode", "2"},
         {"Uyarlanabilir parlaklık kapalı, parlaklık kısık", "system", "screen_brightness_mode", "0", "system", "screen_brightness", "20"},
-        {"Ekran zaman aşımı: 15 sn", "system", "screen_off_timeout", "15000"},
         {"Always On Display kapalı", "system", "aod_mode", "0"},
         {"Titreşim ve dokunma geri bildirimi kapalı", "system", "haptic_feedback_enabled", "0"},
         {"Konum kapalı", "secure", "location_mode", "0"},

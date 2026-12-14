@@ -1,4 +1,4 @@
-# Pil Tasarruf Yap
+# Pil Tasarruf
 
 Tek dokunuşla acil pil tasarrufu. Büyük anahtarı aç, telefon onlarca ayarı birden kısar. Kapat, her şey olduğu gibi geri gelir.
 

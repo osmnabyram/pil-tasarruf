@@ -21,7 +21,7 @@ public class PilService extends Service {
         NotificationManager nm = getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel("pil", "Pil izleme", NotificationManager.IMPORTANCE_MIN));
         startForeground(1, new Notification.Builder(this, "pil")
-            .setSmallIcon(R.drawable.ic_battery).setContentTitle("Pil Tasarruf Yap: %" + LIMIT + "'te tasarrufu açar").build());
+            .setSmallIcon(R.drawable.ic_battery).setContentTitle("Pil Tasarruf: %" + LIMIT + "'te tasarrufu açar").build());
         rx = new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent b) {
                 int st = b.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
