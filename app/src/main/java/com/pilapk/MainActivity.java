@@ -59,7 +59,7 @@ public class MainActivity extends Activity {
 
     Saver saver;
     SharedPreferences sp;
-    boolean on, batteryLow;
+    boolean on, batteryLow, plugged;
     View thumb, track;
     TextView status, batt;
     TextView[] marks = new TextView[ITEMS.length];
@@ -131,6 +131,7 @@ public class MainActivity extends Activity {
             int st = i.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
             boolean chg = st == BatteryManager.BATTERY_STATUS_CHARGING || st == BatteryManager.BATTERY_STATUS_FULL;
             int pct = i.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) * 100 / i.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+            plugged = i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0;
             batteryLow = pct <= PilService.LIMIT && !chg;
             batt.setText("%" + pct
                 + "  ·  " + (chg ? "şarj oluyor" : "şarjda değil"));
@@ -188,7 +189,8 @@ public class MainActivity extends Activity {
         }
         on = !on;
         if (on) saver.turnOn(); else saver.turnOff();
-        sp.edit().putBoolean("armed", on || !batteryLow).apply();
+        sp.edit().putBoolean("armed", on || !batteryLow)
+            .putBoolean("oto", false).putBoolean("sarjda", on && plugged).apply();
         render(true);
     }
 

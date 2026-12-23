@@ -29,7 +29,7 @@ flowchart LR
     K --> L((Normal))
 ```
 
-Pil yüzde 5'e düşünce aynı akış kendiliğinden başlar:
+Pil yüzde 7'ye düşünce aynı akış kendiliğinden başlar:
 
 ```mermaid
 flowchart LR
@@ -41,7 +41,9 @@ flowchart LR
     T --> S
 ```
 
-Elle kapatırsan pil yüzde 5'in üstüne çıkana kadar tekrar açılmaz.
+Şarj takılınca tasarruf en geç bir sonraki kontrolde kapanır. Kendiliğinden açıldıysa pil yüzde 7'nin üstüne çıkınca da kapanır. Şarjdayken elle açarsan açık kalır.
+
+Elle kapatırsan pil yüzde 7'nin üstüne çıkana ya da şarj takılana kadar tekrar açılmaz.
 
 ## Ne kısar
 

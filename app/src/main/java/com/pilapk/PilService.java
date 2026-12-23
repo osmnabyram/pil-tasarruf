@@ -10,7 +10,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.BatteryManager;
 
-// Yaklaşık 15 dakikada bir uyanıp pile bakar ve kapanır; LIMIT'e düşünce (şarjda değilse) tasarrufu açar.
+// Yaklaşık 15 dakikada bir uyanıp pile bakar ve kapanır; LIMIT'e düşünce tasarrufu açar, şarj takılınca kapatır.
 public class PilService extends JobService {
     static final int LIMIT = 7; // kontrol seyrek olduğu için pay bırakıldı
 
@@ -24,14 +24,17 @@ public class PilService extends JobService {
     @Override public boolean onStartJob(JobParameters p) {
         Intent b = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         if (b == null) return false;
-        int st = b.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
-        boolean chg = st == BatteryManager.BATTERY_STATUS_CHARGING || st == BatteryManager.BATTERY_STATUS_FULL;
+        boolean chg = b.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0;
         int pct = b.getIntExtra(BatteryManager.EXTRA_LEVEL, 100) * 100 / b.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
         Saver s = new Saver(this);
+        if (!chg) s.sp.edit().putBoolean("sarjda", false).apply();
+        // şarj takılınca kapat (şarjdayken elle açıldıysa dokunma); kendisi açtıysa LIMIT'in üstünde de kapat
+        if (s.isOn() && ((chg && !s.sp.getBoolean("sarjda", false)) || (pct > LIMIT && s.sp.getBoolean("oto", false))))
+            s.turnOff();
         // elle kapatılırsa tekrar tetiklenmesin diye yalnızca LIMIT'in üstüne çıkınca silah kurulur
         if (pct > LIMIT || chg) s.sp.edit().putBoolean("armed", true).apply();
         else if (s.sp.getBoolean("armed", true) && !s.isOn() && android.provider.Settings.System.canWrite(this)) {
-            s.sp.edit().putBoolean("armed", false).apply();
+            s.sp.edit().putBoolean("armed", false).putBoolean("oto", true).apply();
             s.turnOn();
         }
         return false;
