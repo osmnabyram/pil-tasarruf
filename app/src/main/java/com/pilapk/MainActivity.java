@@ -71,8 +71,7 @@ public class MainActivity extends Activity {
         saver = new Saver(this);
         sp = saver.sp;
         on = sp.getBoolean("on", false);
-        startForegroundService(new Intent(this, PilService.class));
-        if (android.os.Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+        PilService.kur(this);
         sp.edit().remove("p|system|lockscreen_sounds_enabled").remove("bs").apply(); // eski sürümden kalan, geri okunamayan kayıt
 
         LinearLayout root = new LinearLayout(this);

@@ -33,7 +33,7 @@ Pil yüzde 5'e düşünce aynı akış kendiliğinden başlar:
 
 ```mermaid
 flowchart LR
-    S[Pil izleme servisi] --> Q{Yüzde 5 veya altı ve şarj yok?}
+    S[15 dakikada bir kontrol] --> Q{Yüzde 7 veya altı ve şarj yok?}
     Q -->|evet| R{Daha önce tetiklendi mi?}
     Q -->|hayır| S
     R -->|hayır| T[Tasarrufu aç]
@@ -89,7 +89,7 @@ adb shell pm grant com.pilapk android.permission.WRITE_SECURE_SETTINGS
 adb shell appops set com.pilapk WRITE_SETTINGS allow
 ```
 
-Bu izinler olmadan Secure ve Global ayarları yazılamaz. Bildirim izni de verilmelidir, aksi halde izleme servisinin bildirimi görünmez. Pil yüzde 5'te otomatik açılmanın çalışması için uygulamayı Samsung pil ayarlarında kısıtlanmamış yapmak gerekebilir.
+Bu izinler olmadan Secure ve Global ayarları yazılamaz. Pil yüzde 7'de otomatik açılmanın çalışması için uygulamayı Samsung pil ayarlarında kısıtlanmamış yapmak gerekebilir.
 
 ## Yapı
 
@@ -97,7 +97,7 @@ Bu izinler olmadan Secure ve Global ayarları yazılamaz. Bildirim izni de veril
 | --- | --- |
 | `MainActivity` | Arayüz, tamamı kodla çizilir, XML yerleşim yok |
 | `Saver` | Ayarları uygulayan ve geri alan ortak mantık |
-| `PilService` | Pili izleyen ön plan servisi |
-| `BootReceiver` | Açılışta servisi başlatır |
+| `PilService` | Yaklaşık 15 dakikada bir pile bakan kısa iş (sürekli açık kalmaz) |
+| `BootReceiver` | Açılışta ve güncellemede kontrolü kurar |
 
 Ek kütüphane yoktur, AndroidX kullanılmaz.
