@@ -18,14 +18,12 @@ Samsung Galaxy A35 (One UI) için yazıldı. Android 8 ve üstündeki diğer cih
 flowchart LR
     A([Anahtar]) -->|aç| B[Eski değerleri kaydet]
     B --> C[Ayarları kıs]
-    C --> D[Vekil'i durdur]
-    D --> E[Titret]
+    C --> E[Titret]
     E --> F((Tasarruf açık))
     F -->|kapat| G[Kayıtlı değerleri yaz]
     G --> H{Hepsi tuttu mu?}
-    H -->|evet| I[Vekil açıksa geri başlat]
+    H -->|evet| K[Titret]
     H -->|hayır| J[Eksik sayısını göster, sonraki açılışta tekrar dene]
-    I --> K[Titret]
     K --> L((Normal))
 ```
 
@@ -66,10 +64,6 @@ Uçak modu, Wi-Fi, Bluetooth, 5G ve veri tasarrufu gibi uygulamanın kendi baş�
 ## Geri alma güvencesi
 
 Her ayarın eski değeri uygulamadan önce kaydedilir. Anahtar kapanınca hepsi tek tek yazılır ve yazılan değerin gerçekten tuttuğu okunarak doğrulanır. Geri alınamayan bir şey kalırsa ekranda eksik sayısı görünür ve uygulama bir sonraki açılışta tekrar dener. Ekran zaman aşımı gibi kullanıcının hiç değişmesini istemeyeceği ayarlara dokunulmaz.
-
-## Vekil entegrasyonu
-
-Tasarruf açılınca Vekil adlı eşlik eden uygulama durdurulur. Kapanınca, tasarruf onu kendisi durdurduysa yeniden başlatılır. Vekil yüklü değilse bu adım sessizce atlanır. İletişim imza düzeyinde bir izinle korunur, yani yalnızca aynı anahtarla imzalı uygulamalar tetikleyebilir.
 
 ## Kurulum
 

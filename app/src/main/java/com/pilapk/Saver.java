@@ -2,7 +2,6 @@ package com.pilapk;
 
 import android.content.ContentResolver;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
@@ -38,13 +37,7 @@ class Saver {
         if (v != null) v.vibrate(VibrationEffect.createOneShot(200, VibrationEffect.DEFAULT_AMPLITUDE));
     }
 
-    // Vekil APK'sına durdur/başlat (signature izni; Vekil yüklü değilse sessizce boşa gider)
-    void vekil(String act) {
-        ctx.sendBroadcast(new Intent("com.osman.vekil." + act).setPackage("com.osman.vekil"));
-    }
-
     void apply() {
-        vekil("PIL_DURDUR");
         hdSize = null; resolve("@SIZE"); // yazmadan önce hesapla
         for (int i = 0; i < MainActivity.ITEMS.length; i++) {
             String[] it = MainActivity.ITEMS[i];
@@ -65,7 +58,6 @@ class Saver {
     }
 
     void restore() {
-        vekil("PIL_BASLAT");
         for (String[] it : MainActivity.ITEMS)
             for (int j = 1; j + 2 < it.length; j += 3) {
                 String k = "p|" + it[j] + "|" + it[j + 1];
